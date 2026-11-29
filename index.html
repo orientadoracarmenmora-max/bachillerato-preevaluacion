@@ -740,7 +740,7 @@ html,body{font:11pt/1.4 Arial,sans-serif!important;background:#fff!important;col
 
 @media screen{.post-notes .post-note-results,.post-notes .post-note-improve,.post-notes .post-note-agreements{background:rgb(237,230,218);}}
 
-.farewell-signature{position:absolute;left:1.4rem;bottom:1.1rem;margin:0;font:400 .8rem/1.2 Atkinson,sans-serif;color:#655869;letter-spacing:.01em;}
+.farewell-signature{margin:1.2rem 0 0;text-align:center;font:400 .85rem/1.3 Atkinson,sans-serif;color:var(--ink);overflow-wrap:anywhere;}
 
 @media screen{
 #acta input[name="grupo"],#acta input[name="fecha"],#acta input[name="representantes"]{background:#f4efe6;border-color:#ded5c8;color:#30233d;}
@@ -772,7 +772,6 @@ html,body{font:11pt/1.4 Arial,sans-serif!important;background:#fff!important;col
 
 .guide-authorship{margin-top:1.4rem;padding-top:.8rem;border-top:1px solid #d9cec8;font-size:.8rem;color:#655869;}
 
-@media screen{.foot{justify-content:space-between;align-items:center;gap:1rem}#progress{display:block!important;font:400 .7rem/1.3 Atkinson,sans-serif;color:#655869;margin:0 auto 0 0;letter-spacing:.01em}.farewell-signature{display:none}}
 
 /* Contraste uniforme: incluye el lienzo, la barra superior y los formularios. */
 @media screen{
@@ -919,7 +918,7 @@ html,body{font:11pt/1.4 Arial,sans-serif!important;background:#fff!important;col
 <details id="settings-menu"><summary aria-label="Accesibilidad"><svg class="access-universal-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10.5"/><circle cx="12" cy="6.5" r="1" fill="currentColor" stroke="none"/><path d="M7 10h10m-5 0v4m0 0-2.5 4m2.5-4 2.5 4"/></svg></summary><div class="access-panel menu-panel"><div class="size-controls"><button id="smaller" type="button" aria-label="Reducir tamaño de letra">A−</button><output id="size-percent" aria-live="polite">100 %</output><button id="larger" type="button" aria-label="Aumentar tamaño de letra">A+</button></div><label>Tipo de letra <select id="font-choice"><option value="original">Original</option><option value="Arial">Arial</option><option value="Verdana">Verdana</option></select></label><label>Contraste <select id="contrast"><option value="original">Presentación original</option><option value="dark">Blanco sobre negro</option><option value="light">Negro sobre blanco</option></select></label><label class="motion-label"><input id="motion" type="checkbox"> Reducir animaciones</label><button id="reset" type="button">Restablecer diseño</button><details id="voice-menu"><summary>Elegir voz y velocidad</summary><div class="voice-panel menu-panel"><label>Voz <select id="voice"></select></label><div class="piper-loading"><progress id="piper-progress" max="100" hidden aria-label="Carga de la voz"></progress><small id="piper-loading-label" role="status"></small></div><label>Velocidad <select id="speed"><option value=".65">Muy pausada</option><option value=".9">Tranquila</option><option value="1" selected>Normal</option><option value="1.15">Más rápida</option></select></label><button id="test-voice" type="button">Probar voz en esta diapositiva</button></div></details></div></details>
 </div><select id="curso" hidden aria-hidden="true" tabindex="-1"></select><p id="speech-status" class="status" role="status"></p></div></header>
 <main class="wrap" id="main"><div id="screen"></div></main>
-<footer class="wrap foot"><p id="progress" aria-live="polite"></p><div class="navbuttons"><button id="prev" type="button">Anterior</button><button id="next" class="primary" type="button">Siguiente</button></div></footer>
+<footer class="wrap foot"><div class="navbuttons"><button id="prev" type="button">Anterior</button><button id="next" class="primary" type="button">Siguiente</button></div></footer>
 <article id="printable"></article>
 <dialog id="prediction-dialog" aria-labelledby="prediction-dialog-title"><div class="prediction-dialog-head"><h2 id="prediction-dialog-title">Evidencias y mejoras concretas</h2><button id="close-prediction-dialog" type="button" aria-label="Cerrar información">Cerrar ×</button></div><div id="prediction-dialog-content"></div></dialog>
 <script data-module="jspdf.umd.min.js">
@@ -1534,7 +1533,7 @@ const screens = [
  ['Postevaluación','Después de la evaluación veremos…','Revisamos y seguimos',
   () => `<div class="hanging-cards post-notes"><section class="hanging-card post-note-results"><h3>¿Qué ha pasado con las notas?</h3><p>Compara tu previsión con los resultados</p></section><section class="hanging-card post-note-improve"><h3>¿Cómo podemos mejorar los resultados?</h3><p>Busquemos estrategias que nos ayuden</p></section><section class="hanging-card post-note-agreements"><h3>¿Estamos aplicando los compromisos?</h3><p>Revisemos qué hemos empezado a hacer</p></section></div>`],
  ['Despedida','Seguimos construyendo nuestra clase','Hasta la próxima',
-  () => `<p class="lead farewell-message">Cada aportación cuenta.</p><p class="farewell-message">Gracias por escuchar, participar y buscar juntos cómo mejorar.</p>`]
+  () => `<p class="lead farewell-message">Cada aportación cuenta.</p><p class="farewell-message">Gracias por escuchar, participar y buscar juntos cómo mejorar.</p><p class="farewell-signature">#orientadoracarmenmora</p>`]
 
 ];
 function makeTraffic(){
@@ -1784,8 +1783,6 @@ function render(focus = false){
   }
   if($('print')) $('print').onclick=()=>{updatePrint();window.print();};
   if($('save-pdf')) $('save-pdf').onclick=()=>{try{updatePrint();window.PreevalPDF.download(window.PreevalPDF.fromActa($('printable')),'acta-preevaluacion.pdf');}catch(error){window.alert(error.message);}};
-  $('progress').textContent='#orientadoracarmenmora';
-  $('progress').hidden=false;
   $('prev').disabled = position === 0;
   $('prev').textContent='←';$('prev').setAttribute('aria-label','Página anterior');$('prev').title='Página anterior';
   $('next').hidden=position===screens.length-1;
